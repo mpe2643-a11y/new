@@ -1,0 +1,13 @@
+name: Build Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release --target LittleBigSinger_VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LittleBigSinger-VST3
+          path: build/LittleBigSinger_artefacts/Release/VST3
